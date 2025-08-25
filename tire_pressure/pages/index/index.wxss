@@ -1,0 +1,33 @@
+.page{
+  background: #0A0F13;
+}
+.menu{
+  height: 150rpx;
+  background: #181F25;
+  color: #fff;
+}
+.menuImg{
+  width: 70rpx;
+  height: 70rpx;
+  margin-bottom: 10rpx;
+}
+.menuItem{
+  /* width: 33.3%; */
+  width: 50%;
+}
+.autoBind{
+  background: rgba(0,0,0,0.6)
+}
+.autoBindImg{
+  width: 150rpx;
+  height: 150rpx;
+  animation: autob 2s linear infinite;
+}
+@keyframes autob{
+  0%{
+    transform: rotate(360deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
+}

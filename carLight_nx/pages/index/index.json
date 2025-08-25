@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "set":"/components/set/set"
+  },
+  "disableScroll": true
+}

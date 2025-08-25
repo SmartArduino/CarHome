@@ -1,0 +1,227 @@
+<view class="page pos_abs w100 h100">
+  <view class="head h30 pos_rel ovHi">
+    <view class="bluetooth h50" style="display: flex;justify-content: space-between;width: 100%;">
+      <image bindtap="showConnect" class="bluetoothIcon" mode="aspectFit" src="/img/bluetooth{{ConnectStatus?'ed':''}}.png"/>
+      <image class="configImg" src="/img/config.png" bindtap="showConfig"></image>
+    </view>
+    <view class="switch h50 flex">
+      <view class="switchView flex w100">
+        <view class="switchDiv flexCC" style="margin-right: 10rpx;" bindtap="switchClickOn">
+          <view class="switchV flexCC">
+            <view class="switchVSon flexCC" style="color:{{swStatus ? '#1DCED6':'black'}};">ON</view>
+          </view>
+        </view>
+        <view class="switchDiv flexCC" bindtap="switchClickOff">
+          <view class="switchV flexCC">
+            <view class="switchVSon flexCC">OFF</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="headBgView pos_abs w100 h100">
+      <image class="w100 h100" mode="scaleToFill" src="/img/head{{model?'':'ed'}}.png"/>
+    </view>
+    <view class="pos_abs headBgViewLow w100 h100">
+      <view class="headBgViewLowSon w100 pos_rel" style="background:rgb({{swStatus?rgbBg:'0,0,0'}})">
+          <view class="headBgViewLowSonV1 pos_abs" style="background:rgb({{swStatus?rgbBg:'0,0,0'}})"></view>
+          <view class="headBgViewLowSonV2 pos_abs" style="background:rgb({{swStatus?rgbBg:'0,0,0'}})"></view>
+      </view>
+      <view class="headBgViewLowSon1 w100" style="background:rgb({{swStatus?rgbBg1:'0,0,0'}})"></view>
+    </view>
+  </view>
+  <view class="control">
+  <view class="controlRef h100 w100" style="display: {{control ? 'block' :'none'}};">
+    <view class="controlTop h45">
+      <view class="h5"></view>
+      <view class="controlTopT flexCC">
+        <view class="controlTopTL w50 h100">
+          <view class="h25 labelView flexCC">{{lang['mode']}}</view>
+          <view class="h10"></view>
+          <view class="h40 selectV  pos_rel" style="z-index: 2;font-size: 26rpx;">
+            <view class="sView w70 margAuto flex_C_SB" bindtap="selectClick">
+              <view class="sTxt w70 ovHi">{{lang[op[i]]?lang[op[i]]:'test'+i}}</view>
+              <view class="seleIcon">
+                <image style="width:45rpx;height:45rpx;" mode="aspectFit" src="/img/select{{selectFlag?'ed':''}}.png"/>
+              </view>
+            </view>
+            <view class="opView pos_ab w70 margAuto" style="display:{{selectFlag?'block':'none'}}">
+              <view wx:for="{{op}}" wx:key="key" bindtap="selectItem" data-i="{{index}}" class="opSonView w100 {{i==index?'active':''}}">{{lang[item]?lang[item]:'test'+index}}</view>
+            </view>
+          </view>
+          <view class="h25 lv flexCC">
+            <view class="">{{lang['switch']}}</view>
+            <view class="">
+              <switch bindchange="lvdong" class="lvSw" color="#1096E4" style="transform: scale(0.7);"></switch>
+            </view>
+          </view>
+        </view>
+        <view class="controlTopTR w50 h100">
+          <view class="h25 labelView flexCC">{{lang['zoningCtr']}}</view>
+          <view class="h10"></view>
+          <view class="fenqu h30">
+            <view class="roundFQ margAuto w70" bindtouchstart="moving" bindtouchmove="moving">
+                <view style="width:90%;background:#ccc;height:2px;"></view>
+                <view style="position:absolute;left:{{left}}px;margin-top: 10rpx;">
+                  <image style="width:60rpx;height:60rpx;" mode="aspectFit" src="/img/fq.png"/>
+                </view>
+            </view>
+          </view>
+          <view class="h10 w60 flex_C_SB margAuto">
+            <view class="fenquBS"></view>
+            <view class="fenquBS"></view>
+            <view class="fenquBS"></view>
+          </view>
+          <view class="h25 w70 flex_C_SB margAuto">
+            <view class="fenquT">{{lang['unified']}}</view>
+            <view class="fenquT">{{lang['partition1']}}</view>
+            <view class="fenquT">{{lang['partition2']}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="controlTopF h40 flex flex_d_c">
+        <view class="sliderV flex">
+          <view class="sliderVT">
+            <image class="sIcon" mode="aspectFit" src="/img/light.png"/>
+            <text style="font-size: 20rpx;">{{lang['brightness']}}</text>
+          </view>
+          <view class="sliderOb w60">
+            <slider class="sliderObS w100" backgroundColor='#000000' activeColor='#1096E4' block-color='#1096E4' value="50" block-size="15" bindchanging="lightChanging" bindchange="lightChanging"></slider>
+          </view>
+          <view class="sliderNum sliderOb">{{lightVal}}%</view>
+        </view>
+        <view class="sliderV flex">
+          <view class="sliderVT">
+            <image class="sIcon" mode="aspectFit" src="/img/speed.png"/>
+            <text style="font-size: 20rpx;">{{lang['speed']}}</text>
+          </view>
+          <view class="sliderOb w60">
+            <slider class="sliderObS w100" backgroundColor='#000000' activeColor='#1096E4' block-color='#1096E4' value="50" block-size="15" bindchanging="speedChanging" bindchange='speedChanging'></slider>
+          </view>
+          <view class="sliderNum sliderOb">{{speedVal}}%</view>
+        </view>
+      </view>
+    </view>
+    <view class="controlBot h55">
+      <view class="controlBotT h20 flexCC pos_rel">
+        <view class="flexCC" style="width:96%;background: black;height: 8rpx;border-radius: 5rpx;">
+          <view class="" style="width:96%;background: #ccc;height: 2rpx;"></view>
+        </view>
+        <view class="tips pos_abs">{{lang['colorSet']}}</view>
+      </view>
+      <view class="controlBotF h80 margAuto flex">
+        <view class="controlBotFL">
+          <view class="fengeTiltle">{{lang['style']}}</view>
+          <view class="fengev ovAu">
+            <view class="fengeSon" wx:for="{{fenge}}" wx:key="k">
+              <view class="fengeSonItem fengeSonName ovHi">{{lang[item['name']]}}</view>
+              <view class="fengeSonItem fengeSonBc" style="background: rgb({{item['color']}});"></view>
+              <view class="fengeSonItem fengeSonRadio flexCC" data-i="{{index}}" bindtap="changeFg">
+                <view class="fgSonRadio {{index==fengeIndex ? 'activeFg' : ''}}"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="controlBotFR w40">
+          <view class="fengeTiltle">{{lang['customColor']}}</view>
+          <view class="customize ovAu">
+            <view class="fengeSon customizeSon" wx:for="{{customize}}" wx:key="k">
+              <view class="fengeSonItem">{{lang[item['name']]}}</view>
+              <!-- <view class="fengeSonItem">{{item['name']}}</view> -->
+              <view class="fengeSonItem customizeBc" style="background: rgb({{item['color']}});"></view>
+              <view class="fengeSonItem fengeSonRadio flexCC" data-i="{{index}}" bindtap="changeZDX">
+                <view class="fgSonRadio {{index==ZdxIndex ? 'activeFg' : ''}}"></view>
+              </view>
+            </view>
+          </view>
+          <view class="customizeBtn h15 flexCC">
+            <view class="customizeBtnSon flexCC" bindtap="jumpSet">
+              <image style="width:25rpx;height:25rpx;vertical-align: middle;margin-right:10rpx;" mode="aspectFit" src="/img/set.png"/>
+              <text>{{lang['customColor']}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="setRef h100 w100" style="display: {{control ? 'none' :'block'}};">
+    <set customize="{{customize}}" lang="{{lang}}" bind:setSave="setSave" bind:setRgbBg='setRgbBg'/>
+  </view>
+  <!-- 关闭遮罩层 -->
+  <view class="closeMask pos_abs w100 h100" style="display: {{swStatus?'none':'block'}};"></view>
+  </view>
+
+  <!-- 搜索遮罩层 -->
+  <view bindtap="maskClick" class="mask w100 h100" style="display:{{mask ? 'flex' : 'none'}};">
+      <view class="connectDevice" catchtap="s">
+        <view class="search">
+          <view class="searchTtile">
+            <view class="searchView">{{lang['connectableDev']}}</view>
+            <view class="searchView" bindtap="refresh">{{lang['refresh']}}</view>
+          </view>
+          <view class="searchdev" bindtap="chooseDev" wx:for="{{searchDev}}" wx:key='i' data-n="{{index+1}}">
+            <view class="devName">{{item.name}}</view>
+            <view class="devChooseIcon">
+              <image style="display:{{devIndex==(index+1) ? 'block' : 'none'}};" src="/img/conn.png" mode=""></image>
+            </view>
+          </view>
+          <view wx:if="{{searchDev.length == 0}}" style="text-align: center;margin: 20rpx 0;font-size: 30rpx;">{{lang['searching']}}...</view>
+        </view>
+        <view class="confirm" bindtap="confirmDev">{{lang['determine']}}</view>
+        <view class="ssTips">{{lang['connect.tips']}}</view>
+      </view>
+  </view>
+</view>
+
+
+<view class="configpage pos_abs w100 h100 flexCC" wx:if="{{showConfigModel}}">
+  <view class="w80 configView pos_rel ovHi flex flex_d_c" style="height: 35%;">
+    <view class="closeConfig pos_abs" style="right: 0;z-index: 2;">
+      <image bindtap="closeConfigModel" class="closeConfigImg" src="/img/close.png"></image>
+    </view>
+    <view class="configpageNav flex">
+      <view class="cfn flexCC w50 {{activeCfn == 1&&'activeCfn'}}" bindtap="changeCfnNav" id="1">{{lang['basic_config']}}</view>
+      <view class="cfn flexCC w50 {{activeCfn == 2&&'activeCfn'}}" bindtap="changeCfnNav" id="2">{{lang['boot_config']}}</view>
+    </view>
+    <view wx:if="{{activeCfn == 1}}" class="configpageNav1" style="flex:1">
+      <view class="radios h35 flex_C_SA">
+        <radio-group class="w100 flex_C_SA" bindchange="configChang">
+          <label> <radio value="1" color="#1D4E6D">1</radio>  </label>
+          <label> <radio value="2" color="#1D4E6D">2</radio>  </label>
+          <label> <radio value="3" color="#1D4E6D">3</radio>  </label>
+          <label> <radio value="4" color="#1D4E6D">4</radio>  </label>
+        </radio-group>
+      </view>
+      <view class="zfradios h35 flex_C_SA">
+        <radio-group class="w100 flex_C_SA" bindchange="directionChanging">
+          <label> <radio value="0" color="#1D4E6D">{{lang['just']}}</radio>  </label>
+          <label> <radio value="1" color="#1D4E6D">{{lang['opposite']}}</radio>  </label>
+        </radio-group>
+      </view>
+      <view class="btns h30 flex_C_SA w100">
+        <view class="configBtn flexCC" bindtouchstart="configStart" bindtouchend="endClick" style="background: {{startBtnColorF?'#ccc':'#1D4E6D'}};">{{lang['start']}}</view>
+        <view class="configBtn flexCC" bindtouchstart="configEnd" bindtouchend="endClick" style="background: {{endBtnColorF?'#ccc':'#1D4E6D'}};">{{lang['finish']}}</view>
+      </view>
+    </view>
+    <view wx:if="{{activeCfn == 2}}" class="configpageNav2">
+      <view class="cfn2Sw flex"  style="align-items: center;">
+        <label class="cfnLabel">{{lang['welcome']}}:</label>
+        <switch color="#1D4E6D" style="transform: scale(0.8);" bindchange="cfnSw"></switch>
+      </view>
+      <view class="cfn2Slider flex" style="align-items: center;">
+        <label class="cfnLabel">{{lang['global_brightness']}}:</label>
+        <slider show-value="{{true}}" min="0" max="100" style="flex: 1;" activeColor="#1D4E6D" bindchange="cfnSlider"/>
+      </view>
+      <view class="cfn2Sw flex"  style="align-items: center;">
+        <label class="cfnLabel">{{lang['stop_set']}}:</label>
+        <view class="configStopBtn flexCC" bindtouchstart="cfnStopBtn"  bindtouchend="endClick" style="background: {{stopBtnColorF?'#ccc':'#1D4E6D'}};">{{lang['stop']}}</view>
+      </view>
+      <view class="cfn2Sw flex"  style="align-items: center;">
+        <label class="cfnLabel">{{lang['welcome']}}:</label>
+        <radio-group bindchange="cfnRadioChange">
+          <label><radio color="#1D4E6D" value="00"></radio>{{lang['just']}}</label>
+          <label style="margin-left: 30rpx;"><radio color="#1D4E6D" value="01"></radio>{{lang['opposite']}}</label>
+        </radio-group>
+      </view>
+    </view>
+  </view>
+</view>

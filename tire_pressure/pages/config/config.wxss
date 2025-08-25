@@ -1,0 +1,31 @@
+.container{
+  background: #0A0F13;
+  color: #fff;
+}
+.item{
+  background: #181F25;
+  min-height: 100rpx;
+  padding: 0 20rpx;
+  border-radius: 10rpx;
+  margin-top: 30rpx;
+}
+.itemTop{
+  height: 80rpx;
+}
+.iconView,.icon{
+  width: 60rpx;
+  height: 60rpx;
+}
+.txt{
+  padding-left: 20rpx;
+}
+.sliderView{
+  height: 80rpx;
+}
+.resetVeiw{
+  bottom: 200rpx;
+  background: #3DD9F8;
+  width: 80%;
+  padding: 20rpx 0;
+  border-radius: 10rpx;
+}

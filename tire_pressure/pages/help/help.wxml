@@ -1,0 +1,10 @@
+<view style="background:black" class="hv100">
+  <view class="h10 flex_C_SA" style="color:#fff;background:black">
+    <view class="nav {{flag==1&&'active'}}" bind:tap="changeNav" id="1">{{lang['equipment_install']}}</view>
+    <view class="nav {{flag==2&&'active'}}" bind:tap="changeNav" id="2">{{lang['app_usage']}}</view>
+  </view>
+  <view class="h90" style="overflow: auto;">
+    <image mode="widthFix" style="width:100%" src="/img/{{flag==1 ?'dev':'helpDetail'}}.jpg" />
+  </view>
+  
+</view>

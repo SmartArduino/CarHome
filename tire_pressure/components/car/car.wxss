@@ -1,0 +1,8 @@
+.caritem image{
+  width: 320rpx;
+}
+.wheelitem,.wheelitem image{
+  width: var(--wheelitem-width);
+  height: var(--wheelitem-height);
+}
+

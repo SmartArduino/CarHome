@@ -1,0 +1,17 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/help/help",
+        "pages/config/config",
+        "pages/logs/logs",
+        "pages/productionTest/productionTest"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#0A0F13",
+        "navigationBarTitleText": "tire pressure",
+        "navigationBarTextStyle": "white",
+        "disableScroll": true
+    },
+    "sitemapLocation": "sitemap.json"
+}

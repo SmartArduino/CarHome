@@ -1,0 +1,53 @@
+/**index.wxss**/
+.page{
+  /* background: #fff; */
+  /* font-size: 0.8rem; */
+  background: #F7F7F7;
+}
+.content{
+  width: 94%;
+  margin: 0 auto;
+}
+.cqbImg{
+  width: 400rpx;
+  height: 400rpx;
+}
+.tips{
+  /* margin-top: 50rpx; */
+}
+.contentView{
+  /* background: #00800030; */
+  /* margin-bottom: 50rpx; */
+  /* padding: 30rpx 20rpx; */
+  border-radius: 20rpx;
+}
+.swbtn{
+  transform: scale(0.7);
+}
+
+.bgView{
+  background: #fff;
+  padding: 30rpx 0rpx 30rpx 20rpx;
+  border-radius: 20rpx;
+}
+.bgViews{
+  background: #fff;
+  padding: 40rpx 0rpx 40rpx 20rpx;
+  border-radius: 20rpx;
+}
+.curYLZ{
+  width: 146rpx;
+  height: 70rpx;
+  /* background: white; */
+  color: white;
+  border-radius: 10rpx;
+  top: 85rpx;
+  opacity: 0.5;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.cdTip{
+  top: 0;
+  background: rgba(0, 0, 0, 0.7);
+}

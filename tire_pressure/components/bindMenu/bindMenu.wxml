@@ -1,0 +1,22 @@
+<!-- <modal visible="{{showMenu}}" topImage="" onClose="handleClose">
+  
+</modal> -->
+<popup show="{{ showMenu }}" bind:close="handleClose">
+  <view class="modalPage flex_C_SA flex_d_c pos_rel" wx:if="{{!handBindFlag}}">
+    <view class="closeIcon pos_abs" style="top: 10rpx;right:10rpx;" bind:tap="handleClose">
+      <image mode="scaleToFill" style="width:60rpx;height:60rpx" src="/img/close.png" />
+    </view>
+    <view class="modalItem" bind:tap="autoBind">{{lang['autobind']}}</view>
+    <view class="modalItem" bind:tap="handBind">{{lang['manual_binding']}}</view>
+  </view>
+  <view class="modalPage flex_C_SA flex_d_c" wx:if="{{handBindFlag}}">
+    <view class="inpTitle">{{lang['enter_code']}}</view>
+    <view class="inpView">
+      <input enableNative="{{false}}" value="" class="inp" bindinput="inpChange" />
+    </view>
+    <view class="btns flex_C_SA w100">
+      <view class="btn cance" bind:tap="handleClose">{{lang['cancel']}}</view>
+      <view class="btn detemine" bind:tap="detemine">{{lang['determine']}}</view>
+    </view>
+  </view>
+</popup>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "searchmask":"/components/searchMask/searchMask",
+    "electric":"/components/electric/electric"
+  }
+}

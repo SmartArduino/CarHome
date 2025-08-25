@@ -1,0 +1,46 @@
+<view class="motorThree h100 w100">
+  <view class="wheel w100 h100 flex_ai_c flex_d_c">
+    <view class="wheelitems wheelFoot flexCC w90 h30">
+      <view class="wheelitem pos_rel flexCC" wx:for="{{wheels}}" wx:key="k" wx:if="{{index==0}}"  bind:tap="clickWheel" bind:longtap="longClick" id="{{index}}">
+        <image mode="aspectFit" src="/img/wheel{{!item.barometric_pre&& (item.pressure_value < ylxVal || item.pressure_value > ylsVal)?'ed':''}}.png" />
+        <view class="pos_abs wheelTxt" wx:if="{{item.barometric_pre && !item.replace}}">{{lang[item.name]}}</view>
+        <view class="pos_abs wheelTxt wheelData" wx:if="{{!item.barometric_pre && !item.replace}}">
+            <view>{{item.temp}}{{TempUnitIndex?'℉':'℃'}}</view>
+            <view class="separation"></view>
+            <view>{{item.pressure_value}}{{unit}}</view>
+        </view>
+        <view class="pos_abs wheelTxt" wx:if="{{item.replace}}">{{lang['replace']}}</view>
+        <!-- 气压低 -->
+        <view class="tips tips_bottom pos_abs" wx:if="{{!item.barometric_pre&&item.pressure_value < ylxVal}}">{{lang['low_pressure']}}</view>
+        <!-- 气压高 -->
+        <view class="tips tips_bottom pos_abs" wx:if="{{!item.barometric_pre && item.pressure_value > ylsVal}}">{{lang['hi_pressure']}}</view>
+      </view>
+    </view>
+    <view class="motorThreeitem w90 h40 flexCC">
+      <image class="" mode="aspectFit" src="/img/motor3.png" />
+    </view>
+    <view class="wheelitems wheelFoot flex_C_SB w90 h30">
+      <view class="wheelitem pos_rel flexCC" wx:for="{{wheels}}" wx:key="k" wx:if="{{index>0}}"  bind:tap="clickWheel" bind:longtap="longClick" id="{{index}}">
+        <image mode="aspectFit" src="/img/wheel{{!item.barometric_pre && (item.pressure_value < ylxVal || item.pressure_value > ylsVal)?'ed':''}}.png" />
+        <view class="pos_abs wheelTxt" wx:if="{{item.barometric_pre && !item.replace}}">{{lang[item.name]}}</view>
+        <view class="pos_abs wheelTxt wheelData" wx:if="{{!item.barometric_pre && !item.replace}}">
+            <view>{{item.temp}}{{TempUnitIndex?'℉':'℃'}}</view>
+            <view class="separation"></view>
+            <view>{{item.pressure_value}}{{unit}}</view>
+        </view>
+        <view class="pos_abs wheelTxt" wx:if="{{item.replace}}">{{lang['replace']}}</view>
+        <!-- 气压低 -->
+        <view class="tips tips_top pos_abs" wx:if="{{!item.barometric_pre && item.pressure_value < ylxVal}}">{{lang['low_pressure']}}</view>
+        <!-- 气压高 -->
+        <view class="tips tips_top pos_abs" wx:if="{{!item.barometric_pre && item.pressure_value > ylsVal}}">{{lang['hi_pressure']}}</view>
+      </view>
+      <!-- <view class="wheelitem pos_rel flexCC">
+        <image mode="aspectFit" src="/img/wheel.png" />
+        <view class="pos_abs wheelTxt">绑定设备</view>
+      </view> -->
+    </view>
+  </view>
+</view>
+<block wx:if="{{displayModal}}">
+  <bindmenu bind:onCloseModal="onCloseModal" bind:onHandBind="handBind"></bindmenu>
+</block>

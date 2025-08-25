@@ -1,0 +1,80 @@
+<view class="page pos_abs h100 w100">
+  <view class="content">
+    <view class="contentTop ovHi">
+      <!-- 连接状态 & 电量 -->
+      <view class="flex_C_SB">
+        <view class="flex_ai_c" style="height:100rpx;z-index: 2;" bindtap="showConnect">
+          <image style="height:80rpx;width:80rpx" mode="aspectFit" src="/img/ble{{ConnectStatus?'':'ed'}}.png"></image>
+        </view>
+        <electric cdStatus="{{cdStatusindex}}" electric="{{electric}}"></electric>
+      </view>
+      <!-- 图片 -->
+      <view class="pic flexCC pos_rel">
+        <image mode="aspectFit" class="cqbImg" src="/img/dev.png"></image>
+        <view class="pos_abs flexCC curYLZ">{{curYLZ }}</view>
+      </view>
+    </view>
+    
+    <view class="contentFoot ovHi flex_jc_sa flex_d_c" style="height:{{contentHeight}};">
+      <!-- 提示 -->
+      <view class="contentView tips flex_C_SB">
+        <view class="cdStatus w45 bgViews"> 充电状态：{{cdStatus[cdStatusindex]}} </view>
+        <view class="expStatus w45 bgViews">
+          异常：<text style="color:{{expStatusindex > 0?'red':'black'}}">{{expStatus[expStatusindex]}}</text>
+        </view>
+      </view>
+      <!-- 开关 -->
+      <view class="contentView sw flex_C_SB">
+        <view class="cheerUp w45 bgView">
+          打气开关：<switch class="swbtn" bindchange="cheerUpSw" disabled="{{swFlag}}" checked="{{cheerSw}}"></switch>
+        </view>
+        <view class="light w45 bgView">
+          手电筒：<switch class="swbtn"  bindchange="lightSw" checked="{{lightSw}}"></switch>
+        </view>
+      </view>
+      <!-- 模式 -->
+      <view class="contentView model flex_C_SB">
+        <view class="flex w45 bgViews">
+          <view>模式：</view>
+          <view class="txt_c w65">
+            <picker bindchange="bindPickerChange" value="{{index}}" range="{{model}}">
+                <view class="picker" style="display: inline-block;vertical-align: top;">{{model[modelIndex]}}</view>
+                <view class="selectIcon" style="display: inline-block;margin-left: 20rpx;">
+                  <image style="width: 40rpx;height: 40rpx;" src="/img/selectIcon.png"></image>
+                </view>
+            </picker>
+          </view>
+        </view>
+        <view class="flex w45 bgViews">
+          <view>单位：</view>
+          <view class="txt_c w60">
+            <picker bindchange="bindPickerUnit" value="{{index}}" range-key="name" range="{{unit}}">
+                <view class="picker">
+                  {{unit[unitIndex]['name']}}
+                </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+      <!-- 压力值 -->
+      <view class="contentView pressure bgView flex_ai_c">
+        <view>设定压力值：</view>
+        <view class="sliderV w60">
+          <slider bindchanging="pressureIng" bindchange="pressure" min="{{modelMM[modelIndex][unitIndex]['minVal']}}" max="{{modelMM[modelIndex][unitIndex]['maxVal']}}" step="{{unitIndex == 2 ?0.1:1}}" value="{{picVal}}"></slider>
+        </view>
+        <view class="unit">{{pressure}}</view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 充电蒙层 -->
+  <view class="cdTip pos_abs h100 w100 flexCC" wx:if="{{cdStatusindex > 0}}">
+    <view class="cdTipV txt_c">
+      <view><image style="width: 150rpx; height: 150rpx;" src="/img/cdz.png"></image></view>
+      <view style="color: #fff;">充电中不能做操作</view>
+    </view>
+  </view>
+</view>
+<!-- 搜索层 -->
+<searchmask id="searchmask" deviceInfo="{{deviceInfo}}" bindrefresh="refresh"></searchmask>

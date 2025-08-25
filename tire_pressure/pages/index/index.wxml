@@ -1,0 +1,24 @@
+<view class="page flex flex_d_c hv100 w100">
+  <view class="car flex_1 pos_rel">
+    <swiper class="h100 w100" circular="{{false}}" bindchange='swiperChange'>
+      <swiper-item > <car id="car" bind:onAutoBind = "autoBind" ylsVal="{{ylsVal}}" ylxVal="{{ylxVal}}" unit="{{unit}}" TempUnitIndex="{{TempUnitIndex}}"  /> </swiper-item>
+      <swiper-item > <motor_two id="motorTwo" bind:onAutoBind = "autoBind" ylsVal="{{ylsVal}}" ylxVal="{{ylxVal}}" unit="{{unit}}" TempUnitIndex="{{TempUnitIndex}}"  /> </swiper-item>
+      <swiper-item > <motor_three id="motorThree" bind:onAutoBind = "autoBind" ylsVal="{{ylsVal}}" ylxVal="{{ylxVal}}" unit="{{unit}}" TempUnitIndex="{{TempUnitIndex}}" /> </swiper-item>
+    </swiper>
+    <view wx:if="{{autoBindFlag}}" class="pos_abs top0 h100 w100 autoBind flexCC">
+      <image class="autoBindImg" mode="aspectFit" src="/img/search.png" />
+    </view>
+  </view>
+
+  <view class="menu w100 flex">
+    
+    <view class="menuItem flexCC flex_d_c" wx:for="{{menu}}" wx:key="h" bind:tap="{{item.fun}}" bind:longpress="{{item.longFun}}">
+      
+      <view class="menuIcon">
+          <image class="menuImg" mode="aspectFit" src="{{item.icon}}" />
+      </view>
+      <view class="menuTxt">{{lang[item.name]}}</view>
+      
+    </view>
+  </view>
+</view>

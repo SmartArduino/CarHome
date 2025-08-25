@@ -1,0 +1,22 @@
+.modalPage{
+  background: #fff;
+  width: 500rpx;
+  border-radius: 10rpx;
+  height: 300rpx;
+}
+.modalItem{
+  border: 1px solid #ccc;
+  padding: 10rpx 30rpx;
+  border-radius: 10rpx;
+}
+.btn{
+  background: #61DFF9;
+  padding: 10rpx 30rpx;
+  border-radius: 10rpx;
+  color: #fff;
+}
+.inp{
+  border-bottom: 1px solid #ccc;
+  width: 80%;
+  margin-left: 10%;
+}

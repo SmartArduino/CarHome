@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "bindmenu": "/components/bindMenu/bindMenu"
+  }
+}

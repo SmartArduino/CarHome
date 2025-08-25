@@ -1,0 +1,36 @@
+
+.inp{
+	border: 1rpx solid #ccc;
+	border-radius: 10rpx;
+	padding-left: 10rpx;
+	height: 60rpx;
+}
+.foot{
+	height: 100rpx;
+}
+.filterBtn{
+	background: green;
+	color: #fff;
+	border-radius: 10rpx;
+	padding: 15rpx 80rpx;
+	margin-top: 50rpx;
+}
+.refresh{
+	width: 50%;
+	background: green;
+	color: #fff;
+	border-radius: 10rpx;
+	height: 60rpx;
+}
+.device{
+	margin-top: 20rpx;
+	padding-bottom: 20rpx;
+	padding-left: 10rpx;
+	border-bottom: 1px solid #ccc;
+}
+.name{
+	font-size: 1.3em;
+}
+.viewR{
+	margin-left: 20rpx;
+}

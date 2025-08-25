@@ -1,0 +1,7 @@
+{
+  "usingComponents":{
+    "car": "/components/car/car",
+    "motor_two": "/components/motorTwo/motorTwo",
+    "motor_three": "/components/motorThree/motorThree"
+  }
+}

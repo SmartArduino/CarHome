@@ -1,0 +1,26 @@
+<view class="setPage w100 h100">
+    <view class="setTitle h10 w100 flexCC">{{lang['customColor']}}</view>
+    <view class="colorRound h65 w100 flexCC">
+        <view class="colorRoundV flexCC">
+            <view class="colorRoundView flexCC">
+                <view class="colorRoundViewSon flexCC pos_rel" bindtouchstart="roundColor" bindtouchmove="roundColor">
+                    <view class="circle pos_abs" style="top:{{top}}px;left: {{left}}px;"></view>
+                    <view class="colorRoundViewSonS flexCC">
+                        <view class="neiyuan flexCC">
+                            <view class="selectColor" style="background:rgb({{rgb}});"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="customizeItm h15 w100 flex w80 margAuto">
+        <view class="Itm flex_C_SA {{itemIndex == index ? 'activeItem' : ''}}" wx:for="{{customize}}" wx:key="key" data-i="{{index}}" bindtap="clickItm">
+            <view class="ItmName">{{lang[item['name']]}}</view>
+            <view class="ItmColor" style="background: rgb({{item['color']}});"></view>
+        </view>
+    </view>
+    <view class="save h10 flexCC">
+        <view class="saveBtn" bindtap="saveBtn">{{lang['saveSet']}}</view>
+    </view>
+</view>

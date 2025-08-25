@@ -1,0 +1,61 @@
+<view class="container flex_ai_c flex_d_c hv100 pos_rel">
+  <view class="item w90 flex_ai_c">
+    <view class="iconView">
+      <image class="icon" src="/img/zd.png" />
+    </view>
+    <view class="txt flex_1">{{lang['vibra_alarm']}}</view>
+    <view class="operate">
+      <switch bindchange="zdChange" checked="{{zd}}" />
+    </view>
+  </view>
+  <view class="item w90 flex_ai_c">
+    <view class="iconView">
+      <image class="icon" src="/img/yl.png" />
+    </view>
+    <view class="txt flex_1">{{lang['pressure_unit']}}</view>
+    <view class="operate">
+      <picker value="{{unitIndex}}" range="{{unit}}" bindchange="ylChange">
+        <view>{{unit[unitIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+  <view class="item w90 flex_ai_c">
+    <view class="iconView">
+      <image class="icon" src="/img/temp.png" />
+    </view>
+    <view class="txt flex_1">{{lang['temp_unit']}}</view>
+    <view class="operate">
+      <picker value="{{TempUnitIndex}}" range="{{TempUnit}}" bindchange="tempChange">
+        <view>{{TempUnit[TempUnitIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+  <view class="item w90 flex_ai_c flex-wrap_wrap">
+    <view class="itemTop flex_ai_c w100">
+      <view class="iconView">
+        <image class="icon" src="/img/ylsx.png" />
+      </view>
+      <view class="txt flex_1">{{lang['upper_warning']}}</view>
+      <view class="operate">{{ylsVal}} {{unit[unitIndex]}}</view>
+    </view>
+    <view class="sliderView w100 flexCC">
+      <slider class="w80" value="{{ylsVal}}" min="{{ylsRangArr[unitIndex]['min']}}" max="{{ylsRangArr[unitIndex]['max']}}" step="{{ylsRangArr[unitIndex]['step']}}" bindchange="ylsFun" bindchanging="ylsFun" />
+    </view>
+  </view>
+  <view class="item w90 flex_ai_c flex-wrap_wrap">
+    <view class="itemTop flex_ai_c w100">
+      <view class="iconView">
+        <image class="icon" src="/img/ylxx.png" />
+      </view>
+      <view class="txt flex_1">{{lang['lower_warning']}}</view>
+      <view class="operate">{{ylxVal}} {{unit[unitIndex]}}</view>
+    </view>
+    <view class="sliderView w100 flexCC">
+      <slider class="w80" value="{{ylxVal}}" min="{{ylxRangArr[unitIndex]['min']}}" max="{{ylxRangArr[unitIndex]['max']}}" step="{{ylxRangArr[unitIndex]['step']}}" bindchange="ylxFun" bindchanging="ylxFun" />
+    </view>
+  </view>
+
+  <view class="resetVeiw flexCC pos_abs" bind:tap="recover">
+    <view class="resetBtn">{{lang['default_settings']}}</view>
+  </view>
+</view>

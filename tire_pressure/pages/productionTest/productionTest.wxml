@@ -1,0 +1,55 @@
+<view class="page hv100 w100 flex flex_d_c">
+	<view class="content flex_1 ovAu">
+		<view class="device flex flex_d_c" wx:for="{{devices}}" wx:key="{{k}}">
+			<view class="flex">
+				<view class="name">{{item.name}}</view>
+			</view>
+			<view class="flex">
+				<view class="mac">mac：{{item.mac}}</view>
+				<view class="tempVal viewR">温度：{{item.tempVal}}℃</view>
+			</view>
+			<view class="flex">
+				<view class="riss">riss：{{item.RSSI}}</view>
+				<view class="pressValue viewR">气压：{{item.pressValue}}kpa</view>
+				<view class="electricity viewR">电量：{{item.electricity}}%</view>
+			</view>
+		</view>
+	</view>
+	<view class="foot flexCC pos_rel">
+		<!-- <view class="refresh flexCC" bind:tap="refresh">刷新</view> -->
+		<view class="" bind:tap="refresh">
+			<van-button custom-style="border-radius: 10rpx;width:360rpx" color="#018501" loading="{{loading}}" loading-text="搜索..."  type="primary">搜索</van-button>
+		</view>
+		<view class="pos_abs right0" bind:tap="showPop">
+			<icon name="wap-nav" size="70rpx" color="#424542" />
+		</view>
+	</view>
+	<popup
+		show="{{ showPop }}"
+		round="{{false}}"
+		position="right"
+		custom-style="height: 100%;width:50%"
+		bind:close="closePop"
+		>
+		<view class="h100 w100">
+			<view class="flex flex_d_c" style="padding: 20rpx 10rpx;">
+				<view class="flex_jc_sa flex_d_c" style="height: 160rpx;">
+					名称：
+					<input class="inp" value="{{matchName}}" bindinput="inpChange" placeholder="过滤名称" />
+				</view>
+				<view class="flex_jc_sa flex_d_c" style="height: 160rpx;margin-top: 30rpx;">
+					riss：
+					<slider value="{{riss}}" show-value min="-100" max="0" bindchange="sliderChange"/>
+				</view>
+				<view class="flex_jc_sa flex_d_c" style="height: 160rpx;margin-top: 30rpx;">
+					气压：
+					<slider style="width: 90%;" value="{{airPre}}" show-value min="-10" max="300" bindchange="airPreChange" step="5"/>
+				</view>
+				<view class="flexCC" style="height: 160rpx;">
+					<view class="filterBtn" bind:tap="confirm">确定</view>
+				</view>
+			</view>
+		</view>
+	</popup>
+</view>
+

@@ -1,0 +1,33 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/ota/ota"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#F7F7F7",
+        "navigationBarTitleText": "充气泵",
+        "navigationBarTextStyle": "black"
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "lazyCodeLoading": "requiredComponents",
+    "tabBar": {
+        "selectedColor": "green",
+        "backgroundColor": "#F7F7F7",
+        "list": [
+            {
+                "iconPath": "./img/index.png",
+                "selectedIconPath": "./img/indexed.png",
+                "pagePath": "pages/index/index",
+                "text": "首页"
+            },
+            {
+                "iconPath": "./img/ota.png",
+                "selectedIconPath": "./img/otaed.png",
+                "pagePath": "pages/ota/ota",
+                "text": "ota"
+            }
+        ]
+    }
+}

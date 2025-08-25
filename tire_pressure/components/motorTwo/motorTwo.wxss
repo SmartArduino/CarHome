@@ -1,0 +1,8 @@
+.motorTwoitem image{
+  width: 100%;
+  bottom: 20rpx;
+}
+.wheelitem,.wheelitem image{
+  width: var(--wheelitem-width);
+  height: var(--wheelitem-height);
+}

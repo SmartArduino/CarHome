@@ -1,0 +1,33 @@
+<view class="container">
+    <view class="desc">
+        <view class="title">使用步骤:</view>
+        <view class="step">1.选择文件(只能选择微信聊天中的文件)</view>
+        <view class="step">2.扫描设备(点击发现设备按钮)</view>
+        <view class="step">3.连接设备(点击设备列表项)</view>
+        <view class="step">4.开始升级(点击升级按钮)</view>
+        <view class="step">5.升级过程请不要离开小程序（微信会把小程序挂起导致小程序收不到蓝牙数据）</view>
+    </view>
+    <view class="title">
+        <text>文件名称：</text>
+        <text class="file-name" wx:if="{{file.name}}">{{file.name}} size = {{fileSize}} accum = {{fileCrc}}</text>
+        <text class="file-name" wx:else>未选择文件</text>
+    </view>
+    <button bindtap="choseFile">选择文件</button>
+    <button bindtap="scan">发现设备</button>
+    <view class="device-title title">设备列表:</view>
+    <view bindtap="deviceClick" class="device-item" data-item="{{item}}" wx:for="{{devices}}" wx:key="index">
+        <view>
+            <view>{{item.name}} </view>
+            <view class="address"> {{item.deviceId}}</view>
+        </view>
+        <view>({{item.status==1?'已连接':'未连接'}})</view>
+        <view catchtap="upgrade" class="item-upgrade" data-item="{{item}}" wx:if="{{item.status==1}}">升级</view>
+    </view>
+    <view bindtap="hidedialog" class="ota-dialog" wx:if="{{showOta}}">
+        <view class="ota-content">
+            <view class="title">正在升级</view>
+            <view class="msg"> {{otaMsg}}</view>
+            <progress showInfo borderRadius="4" class="progress" percent="{{otaProgress}}"></progress>
+        </view>
+    </view>
+</view>

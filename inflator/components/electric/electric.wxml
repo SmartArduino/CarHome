@@ -1,0 +1,12 @@
+
+<view class="electric flex_ai_c">
+    <view class="electricCon">
+        <view class="eleView" style="background:{{electric>30?'green':'red'}}; width:{{54/100*electric}}rpx;"></view>
+    </view>
+    <view class="electricHead flexCC">
+        <view class="electricHeadV"></view>
+    </view>
+    <view class="flexCC" wx:if="{{cdStatus > 0}}">
+        <image style="width:30rpx" mode="widthFix" src="/img/csing.png" />
+    </view>
+</view>

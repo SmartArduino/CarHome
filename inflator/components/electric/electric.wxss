@@ -1,0 +1,18 @@
+ .electricCon{
+    width:60rpx;
+    height: 30rpx;
+    background: #ccc;
+  }
+  .eleView{
+    height: 24rpx;
+    margin: 3rpx;
+  }
+  .electricHead{
+    width:4rpx;
+    height: 30rpx;
+  }
+  .electricHeadV{
+    width:4rpx;
+    height: 20rpx;
+    background: #ccc;
+  }

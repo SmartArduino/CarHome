@@ -1,0 +1,20 @@
+<!-- 搜索遮罩层 -->
+<view bindtap="maskClick" class="maskSearch w100 h100" style="display:{{mask ? 'flex' : 'none'}};">
+      <view class="connectDevice" catchtap="s">
+        <view class="search">
+          <view class="searchTtile">
+            <view class="searchView">可连接设备</view>
+            <view class="searchView" bindtap="refresh">刷新</view>
+          </view>
+          <view class="searchdev" bindtap="chooseDev" wx:for="{{searchDev}}" wx:key='i' data-n="{{index+1}}">
+            <view class="devName">{{item.name}}</view>
+            <view class="devChooseIcon">
+              <image style="display:{{devIndex==(index+1) ? 'block' : 'none'}};" src="/img/conn.png" mode=""></image>
+            </view>
+          </view>
+          <view wx:if="{{searchDev.length == 0}}" style="text-align: center;margin: 20rpx 0;font-size: 30rpx;">点刷新搜索...</view>
+        </view>
+        <view class="confirm" bindtap="confirmDev">确定</view>
+        <view class="ssTips">注意:手机蓝牙要打开，有些手机蓝牙可能要打开定位</view>
+      </view>
+  </view>
