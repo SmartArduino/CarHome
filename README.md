@@ -48,7 +48,15 @@
 
 [点击直达下载](http://dohome.doit.am/upgrade/carHome/downLoad.php)
 
+## 充气泵小程序二维码
+
+![二维码](cqb.png)
+
+
+## 氛围灯小程序二维码
+
+![二维码](CarLight.png)
 
 ## 胎压小程序二维码
 
-![二维码](cqb.jpg)
+![二维码](taiya.jpg)
