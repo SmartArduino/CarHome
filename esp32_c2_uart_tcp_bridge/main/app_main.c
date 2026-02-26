@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <errno.h>
 #include <sys/param.h>
 #include <sys/socket.h>
 #include <netinet/tcp.h>
@@ -384,11 +385,22 @@ static void tcp_tx_task(void *arg) {
         }
         uint8_t *data = (uint8_t *)xRingbufferReceive(uart_to_tcp_rb, &item_size, pdMS_TO_TICKS(100));
         if (data && item_size > 0) {
-            int sent = send(client_socket, data, item_size, 0);
-            if (sent <= 0) {
-                ESP_LOGW(TAG, "TCP send failed");
+            size_t total_sent = 0;
+            while (total_sent < item_size && client_socket >= 0) {
+                int sent = send(client_socket, data + total_sent, item_size - total_sent, 0);
+                if (sent > 0) {
+                    total_sent += sent;
+                    continue;
+                }
+
+                if (sent < 0 && (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK)) {
+                    continue;
+                }
+
+                ESP_LOGW(TAG, "TCP send failed: errno=%d", errno);
                 close(client_socket);
                 client_socket = -1;
+                break;
             }
             vRingbufferReturnItem(uart_to_tcp_rb, data);
         }
